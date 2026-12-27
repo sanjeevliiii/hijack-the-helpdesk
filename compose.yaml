@@ -1,0 +1,19 @@
+# Runs Splunk in Docker. Splunk Enterprise does not support Windows 11 directly.
+# Starting it accepts Splunk's licence terms: https://www.splunk.com/en_us/legal/splunk-general-terms.html
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: helpdesk-splunk
+    ports:
+      - "127.0.0.1:8000:8000"     # only this laptop can open it
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:?Run python load_splunk.py, which creates the .env file}
+    volumes:
+      - ./logs:/lab-logs:ro
+      - splunk-var:/opt/splunk/var
+      - splunk-etc:/opt/splunk/etc
+volumes:
+  splunk-var:
+  splunk-etc:
